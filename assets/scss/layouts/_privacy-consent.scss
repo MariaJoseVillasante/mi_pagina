@@ -1,0 +1,104 @@
+// main: ../main.scss
+/* Shared, non-modal consent controls. Keep the notice in the content flow. */
+.privacy-notice[hidden],
+.privacy-notice [hidden],
+[data-privacy-settings][hidden] {
+  display: none !important;
+}
+
+.privacy-notice {
+  margin: 8rem auto 1.5rem;
+  max-width: 72rem;
+  padding: 1rem;
+  scroll-margin-top: 8rem;
+  color: var(--default-color);
+  background: var(--background-color);
+  border-top: 2px solid var(--accent-color);
+  box-shadow: 0 -4px 20px color-mix(in srgb, var(--heading-color), transparent 90%);
+
+  &__content {
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+
+  // More specific than the document's h2 so the shared notice stays consistent.
+  h2,
+  .privacy-document & h2 {
+    margin: 0 0 .5rem;
+    color: var(--heading-color);
+    font-size: 1.15rem;
+    scroll-margin-top: 0;
+  }
+
+  p {
+    margin: 0 0 .65rem;
+    line-height: 1.5;
+  }
+
+  a {
+    color: var(--accent-color);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  &__state {
+    font-size: .9rem;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: .65rem 1rem;
+  }
+}
+
+.privacy-choice {
+  min-height: 44px;
+  flex: 0 1 13rem;
+  padding: .6rem 1rem;
+  border: 2px solid var(--accent-color);
+  border-radius: .4rem;
+  color: var(--accent-color);
+  background: var(--background-color);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--contrast-color);
+    background: var(--accent-color);
+  }
+}
+
+.privacy-close {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .3rem;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+
+.privacy-storage-error {
+  padding: .75rem 1rem;
+  color: var(--heading-color);
+  background: var(--surface-color);
+  border-left: 4px solid var(--accent-color);
+  border-radius: .3rem;
+}
+
+@media (max-width: 576px) {
+  .privacy-notice {
+    padding: .85rem;
+  }
+
+  .privacy-choice {
+    flex: 1 1 12rem;
+  }
+}

@@ -68,9 +68,9 @@
             }
         }
     </script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W0ETPFC8LH"></script>
-    <script src="assets/js/google-analytics.js" defer></script>
+    <!-- Analíticas: carga remota solo tras aceptar -->
+    <script data-cfasync="false" src="assets/js/google-analytics.js" defer></script>
+    <script data-cfasync="false" src="assets/js/privacy-consent.js" defer></script>
   </head>
   <body class="que-comer-page">
     <div class="skip-links">
@@ -91,20 +91,24 @@
           </picture>
         </a>
       <!-- inicio navbar hecha con bootstrap -->
-        <nav id="navmenu" class="navmenu">
-            <ul>
+        <nav id="navmenu" class="navmenu" aria-label="Navegación principal">
+            <ul id="navmenu-links">
                 <li><a href="/#hero" class="active">Home</a></li>
                 <li><a href="/#sobre_mi">Sobre mi</a></li>
                 <li><a href="/#servicios">Servicios</a></li>
-                <li class="dropdown"><a href="/#mini_soluciones" aria-label="Mini Soluciones"><span>Mini Soluciones</span><em class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></em></a>
-                    <ul>
+                <li class="dropdown"><a href="/#mini_soluciones" aria-label="Mini Soluciones"><span>Mini Soluciones</span></a>
+                    <button type="button" class="toggle-dropdown" aria-label="Mostrar u ocultar Mini Soluciones"
+                            aria-controls="navmenu-mini-soluciones" aria-expanded="false"><em class="bi bi-chevron-down" aria-hidden="true"></em></button>
+                    <ul id="navmenu-mini-soluciones">
                       <li><a href="/que-comer.html" aria-label="Que comer">Que comer</a></li>
                       <li><a href="/calculadora-proteinas.html" aria-label="Calculadora de Proteínas">Calculadora de proteínas</a></li>
                       <li><a href="/valores-economicos.html" aria-label="Boleta de Honorarios">Boleta de Honorarios</a></li>
                     </ul>
                 </li>
             </ul>
-            <em class="mobile-nav-toggle d-xl-none bi bi-list"></em>
+            <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list"
+                        aria-label="Abrir menú de navegación"
+                        aria-controls="navmenu-links" aria-expanded="false"></button>
         </nav>
         <a class="btn-getstarted" href="/#contacto">Contacto</a>
     </div>
@@ -162,32 +166,29 @@
   <footer id="footer" class="footer position-relative dark-background">
       <div class="container">
           <div class="copyright text-center ">
-              <p>Con <em class="bi bi-suit-heart" aria-hidden="true"></em><span></span>&nbsp; por <a href="https://mariajosevillasante.cl/">MJVT</a></p>
+              <p>Con <em class="bi bi-suit-heart" aria-hidden="true"></em><span></span>&nbsp; por <a href="/" aria-label="Ir a inicio">MJVT</a></p>
+          </div>
+          <div class="privacy-links">
+              <a href="/privacidad.html">Política de privacidad</a>
+              <button type="button" data-privacy-settings hidden>Preferencias de privacidad</button>
+              <noscript>Las analíticas están desactivadas sin JavaScript.</noscript>
           </div>
           <div class="social-links d-flex justify-content-center">
               <a href="https://github.com/MariaJoseVillasante" 
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Visitar perfil de GitHub de María José Villasante, se abre en una nueva pestaña">
+                  aria-label="Visitar perfil de GitHub de María José Villasante">
                   <em class="bi bi-github" aria-hidden="true"></em>
               </a>
               <a href="https://www.linkedin.com/in/mariajosevillasantetapies/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visitar perfil de LinkedIn de María José Villasante, se abre en una nueva pestaña">
-                <em class="bi bi-linkedin" aria-hidden="true"></em>
+                  aria-label="Visitar perfil de LinkedIn de María José Villasante">
+                  <em class="bi bi-linkedin" aria-hidden="true"></em>
               </a>
               <a href="https://twitter.com/MJVillasante"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visitar perfil de X de María José Villasante, se abre en una nueva pestaña">
-                <em class="bi bi-twitter-x" aria-hidden="true"></em>
+                  aria-label="Visitar perfil de X de María José Villasante">
+                  <em class="bi bi-twitter-x" aria-hidden="true"></em>
               </a>
               <a href="https://vosolutions.cl/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visitar sitio web de VOSolutions, se abre en una nueva pestaña">
-                <em class="bi bi-globe" aria-hidden="true"></em>
+                  aria-label="Visitar sitio web de VOSolutions">
+                  <em class="bi bi-globe" aria-hidden="true"></em>
               </a>
           </div>
       </div>

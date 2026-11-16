@@ -2,6 +2,14 @@
 /*--------------------------------------------------------------
 # Disable aos animation delay on mobile devices
 --------------------------------------------------------------*/
+// Keep navigation destinations usable until AOS has actually initialized them.
+// This also covers disabled JavaScript or an unavailable animation library.
+[data-aos]:not(.aos-init) {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+}
+
 @media screen and (max-width: 768px) {
   [data-aos-delay] {
     transition-delay: 0 !important;

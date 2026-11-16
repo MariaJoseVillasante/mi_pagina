@@ -37,6 +37,7 @@ coverage/
 # 🗂️ Carpeta de recursos temporales (si la usás)
 assets/tmp/
 assets/originals/
+referencias-diseno/
 
 # 🐛 Archivos de depuración o trazas
 npm-debug.log*
@@ -47,4 +48,8 @@ npm-debug.log*
 
 # otros Archivos oculto
 /privado.txt
+
+# Instrucciones y documentación interna: conservar solo en este computador.
+/AGENTS.md
+/docs/
 

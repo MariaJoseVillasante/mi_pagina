@@ -2,6 +2,43 @@
 /*--------------------------------------------------------------
 # Navigation Menu
 --------------------------------------------------------------*/
+// Native disclosure controls are only useful after navigation is enhanced.
+.mobile-nav-toggle,
+.navmenu .toggle-dropdown {
+  display: none;
+}
+
+.navmenu .dropdown {
+  position: relative;
+}
+
+.navmenu-enhanced .navmenu .dropdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.navmenu-enhanced .navmenu .toggle-dropdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--nav-color);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.navmenu .toggle-dropdown em {
+  font-size: 12px;
+  line-height: 1;
+  transition: 0.3s;
+}
+
+.navmenu .toggle-dropdown[aria-expanded="true"] em {
+  transform: rotate(180deg);
+}
+
 /* Navmenu - Desktop */
 @media (min-width: 1200px) {
   .navmenu {
@@ -31,24 +68,22 @@
     align-items: center;
     justify-content: space-between;
     white-space: nowrap;
-    transition: 0.3s;
-  }
-
-  .navmenu a em,
-  .navmenu a:focus em {
-    font-size: 12px;
-    line-height: 0;
-    margin-left: 5px;
-    transition: 0.3s;
+    transition: color 0.3s;
   }
 
   .navmenu li:last-child a {
     padding-right: 0;
   }
 
+  .navmenu .toggle-dropdown {
+    padding: 18px 8px 18px 5px;
+    min-height: 44px;
+  }
+
   .navmenu li:hover>a,
   .navmenu .active,
-  .navmenu .active:focus {
+  .navmenu .active:focus,
+  .navmenu .toggle-dropdown:hover {
     color: var(--nav-hover-color);
   }
 
@@ -62,7 +97,7 @@
     left: 14px;
     top: 130%;
     opacity: 0;
-    transition: 0.3s;
+    transition: opacity 0.3s, top 0.3s;
     border-radius: 4px;
     z-index: 99;
     box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
@@ -79,38 +114,32 @@
     color: var(--nav-dropdown-color);
   }
 
-  .navmenu .dropdown ul a em {
-    font-size: 12px;
-  }
-
   .navmenu .dropdown ul a:hover,
   .navmenu .dropdown ul .active:hover,
   .navmenu .dropdown ul li:hover>a {
     color: var(--nav-dropdown-hover-color);
   }
 
-  .navmenu .dropdown:hover>ul {
+  html:not(.navmenu-enhanced) .navmenu .dropdown:hover>ul,
+  html:not(.navmenu-enhanced) .navmenu .dropdown:focus-within>ul,
+  .navmenu .dropdown>.dropdown-active {
     opacity: 1;
     top: 100%;
-    visibility: visible;
-  }
-
-  .navmenu .dropdown .dropdown ul {
-    top: 0;
-    left: -90%;
-    visibility: hidden;
-  }
-
-  .navmenu .dropdown .dropdown:hover>ul {
-    opacity: 1;
-    top: 0;
-    left: -100%;
     visibility: visible;
   }
 }
 
 /* Navmenu - Mobile */
 @media (max-width: 1199px) {
+  // Without JavaScript, keep all navigation in the document flow.
+  html:not(.navmenu-enhanced) .header {
+    position: static;
+  }
+
+  html:not(.navmenu-enhanced) .header .header-container {
+    flex-wrap: wrap;
+  }
+
   .mobile-nav-toggle {
     color: var(--nav-color);
     font-size: 28px;
@@ -118,18 +147,24 @@
     margin-right: 10px;
     cursor: pointer;
     transition: color 0.3s;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .navmenu {
     padding: 0;
     z-index: 9997;
+    width: 100%;
+    flex-basis: 100%;
   }
 
   .navmenu ul {
-    display: none;
+    display: block;
     list-style: none;
-    position: absolute;
-    inset: 60px 20px 20px 20px;
+    position: static;
     padding: 10px 0;
     margin: 0;
     border-radius: 6px;
@@ -151,26 +186,29 @@
     align-items: center;
     justify-content: space-between;
     white-space: nowrap;
-    transition: 0.3s;
+    transition: color 0.3s;
   }
 
-  .navmenu a em,
-  .navmenu a:focus em {
-    font-size: 12px;
-    line-height: 0;
-    margin-left: 5px;
+  .navmenu .toggle-dropdown {
+    color: var(--nav-dropdown-color);
+    width: 44px;
+    min-height: 44px;
+    margin-right: 13px;
+    padding: 7px;
+  }
+
+  .navmenu .toggle-dropdown em {
     width: 30px;
     height: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    transition: 0.3s;
     background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
   }
 
-  .navmenu a em:hover,
-  .navmenu a:focus em:hover {
+  .navmenu .toggle-dropdown:hover em,
+  .navmenu .toggle-dropdown[aria-expanded="true"] em {
     background-color: var(--accent-color);
     color: var(--contrast-color);
   }
@@ -181,30 +219,47 @@
     color: var(--nav-dropdown-hover-color);
   }
 
-  .navmenu .active em,
-  .navmenu .active:focus em {
-    background-color: var(--accent-color);
-    color: var(--contrast-color);
-    transform: rotate(180deg);
-  }
-
   .navmenu .dropdown ul {
     position: static;
-    display: none;
     z-index: 99;
+    grid-column: 1 / -1;
     padding: 10px 0;
     margin: 10px 20px;
     background-color: var(--nav-dropdown-background-color);
     border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
     box-shadow: none;
-    transition: all 0.5s ease-in-out;
   }
 
-  .navmenu .dropdown ul ul {
-    background-color: rgba(33, 37, 41, 0.1);
+  .navmenu .dropdown ul a {
+    white-space: normal;
   }
 
-  .navmenu .dropdown>.dropdown-active {
+  .navmenu-enhanced .mobile-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navmenu-enhanced .navmenu {
+    width: auto;
+    flex-basis: auto;
+  }
+
+  .navmenu-enhanced .navmenu>ul {
+    display: none;
+    position: absolute;
+    inset: 60px 20px 20px 20px;
+  }
+
+  .navmenu-enhanced .navmenu .dropdown>a {
+    padding-right: 4px;
+  }
+
+  .navmenu-enhanced .navmenu .dropdown>ul {
+    display: none;
+  }
+
+  .navmenu-enhanced .navmenu .dropdown>.dropdown-active {
     display: block;
     background-color: rgba(33, 37, 41, 0.03);
   }

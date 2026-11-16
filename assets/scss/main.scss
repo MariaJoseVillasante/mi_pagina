@@ -1,5 +1,5 @@
-// out: ../css/main.css
-// You can use the "Easy Compile" VS Code extension to easily compile the scss files https://marketplace.visualstudio.com/items?itemName=refgd.easy-compile
+// out: ../css/main.min.css
+// Build: sass --style=compressed assets/scss/main.scss assets/css/main.min.css
 
 @use './_variables.scss';
 
@@ -11,6 +11,7 @@
 @use './layouts/_scrolltop.scss';
 @use './layouts/_aos.scss';
 @use './layouts/_page-titles.scss';
+@use './layouts/_privacy-consent.scss';
 @use './_sections.scss';
 @use './_accessibility.scss';
 

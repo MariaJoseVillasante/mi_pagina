@@ -21,7 +21,7 @@
 }
 
 .footer .copyright a:hover {
-  color: var(--accent-color);
+  color: var(--nav-hover-color);
 }
 
 .footer .social-links {
@@ -35,20 +35,56 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 50%);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 40%);
   font-size: 16px;
-  color: color-mix(in srgb, var(--default-color), transparent 50%);
+  color: color-mix(in srgb, var(--default-color), transparent 40%);
   margin: 0 5px;
   transition: 0.3s;
 }
 
 .footer .social-links a:hover {
-  color: var(--accent-color);
-  border-color: var(--accent-color);
+  color: var(--nav-hover-color);
+  border-color: var(--nav-hover-color);
 }
 
 .footer .credits {
   margin-top: 10px;
   font-size: 13px;
   text-align: center;
+}
+
+.footer .privacy-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
+  margin-top: 1.25rem;
+  align-items: center;
+
+  a,
+  button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .4rem .3rem;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+      color: var(--nav-hover-color);
+      text-decoration: none;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .footer .privacy-links {
+    // Keep controls clear of the existing floating scroll-top button.
+    padding-inline: 3rem;
+  }
 }

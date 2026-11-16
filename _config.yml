@@ -1,0 +1,27 @@
+# El despliegue existente de GitHub Pages compila con Jekyll.
+# Estas exclusiones afectan al sitio generado, no al historial de GitHub.
+exclude:
+  - tests
+  - README.md
+  - AGENTS.md
+  - docs
+  - assets/scss
+  - assets/css/main.min.css.map
+  - privado.txt
+  - ".DS_Store"
+  - "**/.DS_Store"
+  - assets/tmp
+  - assets/originals
+  - referencias-diseno
+  - node_modules
+  - vendor
+  - gemfiles
+  - Gemfile
+  - Gemfile.lock
+  - .bundle
+  - .sass-cache
+  - .jekyll-cache
+  - .jekyll-metadata
+  - dist
+  - build
+  - coverage

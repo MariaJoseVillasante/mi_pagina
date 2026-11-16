@@ -1,10 +1,22 @@
 /* Accesibilidad: foco visible para navegación con teclado */
+html {
+  // Leave room for the shared fixed header when keyboard focus scrolls the page.
+  scroll-padding-top: 8rem;
+  scroll-padding-bottom: 2rem;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
   outline: 3px solid #111111;
+  outline-offset: 3px;
+}
+
+// Override Bootstrap's more specific .form-check-input:focus outline reset.
+.contacto .contact-authorization .form-check-input:focus-visible {
+  outline: 3px solid var(--azul);
   outline-offset: 3px;
 }
 
@@ -42,4 +54,38 @@ select:focus-visible {
 .skip-link:focus-visible {
   outline: 3px solid #111111;
   outline-offset: 3px;
+}
+
+.privacy-notice :focus-visible,
+.contact-privacy a:focus-visible,
+.privacy-document a:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 4px;
+}
+
+.footer .privacy-links :focus-visible,
+.header :focus-visible {
+  outline: 3px solid var(--contrast-color);
+  outline-offset: 4px;
+}
+
+.php-email-form input,
+.php-email-form textarea,
+.php-email-form button,
+.php-email-form a,
+.footer .privacy-links a,
+.footer .privacy-links button {
+  scroll-margin-top: 8rem;
+  scroll-margin-bottom: 2rem;
+}
+
+.privacy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

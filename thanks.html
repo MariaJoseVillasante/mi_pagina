@@ -46,90 +46,92 @@
             <link rel="stylesheet" href="assets/vendor/swiper/swiper-bundle.min.css">
             <link rel="stylesheet" href="assets/vendor/glightbox/css/glightbox.min.css">
         </noscript>
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-W0ETPFC8LH"></script>
-        <script src="assets/js/google-analytics.js" defer></script>
+        <!-- Analíticas: carga remota solo tras aceptar -->
+        <script data-cfasync="false" src="assets/js/google-analytics.js" defer></script>
+        <script data-cfasync="false" src="assets/js/privacy-consent.js" defer></script>
         </head>
     <body  class="index-page">
         <div class="skip-links">
-            <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+            <a class="skip-link" href="#main">Saltar al contenido principal</a>
         </div>
         <header id="header" class="header d-flex align-items-center fixed-top">
-            <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">            
-                <a href="/" class="logo d-flex align-items-center me-auto me-xl-0">
+            <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+                <a href="/" class="logo d-flex align-items-center me-auto me-xl-0" aria-label="Ir a inicio">
                     <picture>
-                        <source srcset="assets/img/logo/logolblanca.avif" type="image/avif">
+                        <source
+                            srcset="assets/img/logo/logolblanca.avif"
+                            type="image/avif">
                         <source srcset="assets/img/logo/logolblanca.webp" type="image/webp">
                         <img
                             src="assets/img/logo/logolblanca.png"
-                            alt="Logo MJVT con el nombre María José Villasante y diseño de estrategia digital."
+                            alt="Logo María José Villasante - Estrategia Digital."
                             width="100"
                             height="50" 
                             loading="lazy">
                     </picture>
                 </a>
-                <!-- inicio navbar hecha con bootstrap -->
-                <nav id="navmenu" class="navmenu">
-                    <ul>
-                        <li><a href="/#hero" class="active">Home</a></li>
-                        <li><a href="/#sobre_mi">Sobre mi</a></li>
-                        <li><a href="/#servicios">Servicios</a></li>
-                        <li class="dropdown"><a href="/#mini_soluciones" aria-label="Mini Soluciones"><span>Mini Soluciones</span><i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
-                            <ul>
-                                <li><a href="/que-comer.html" aria-label="Que comer">Que comer</a></li>
-                                <li><a href="/calculadora-proteinas.html" aria-label="Calculadora de Proteínas">Calculadora de proteínas</a></li>
-                                <li><a href="/valores-economicos.html" aria-label="Boleta de Honorarios">Boleta de Honorarios</a></li>
+        <!-- inicio navbar -->
+                <nav id="navmenu" class="navmenu" aria-label="Navegación principal">
+                    <ul id="navmenu-links">
+                        <li><a href="/#hero" aria-label="inicio">Home</a></li>
+                        <li><a href="/#sobre_mi"  aria-label="Sobre mi">Sobre mi</a></li>
+                        <li><a href="/#servicios" aria-label="Ir a la sección Servicios">Servicios</a></li>
+                        <li class="dropdown"><a href="/#mini_soluciones" aria-label="Mini Soluciones"><span>Mini Soluciones</span></a>
+                            <button type="button" class="toggle-dropdown" aria-label="Mostrar u ocultar Mini Soluciones"
+                                    aria-controls="navmenu-mini-soluciones" aria-expanded="false"><em class="bi bi-chevron-down" aria-hidden="true"></em></button>
+                            <ul id="navmenu-mini-soluciones">
+                                <li><a href="/que-comer.html" aria-label="Abrir mini solución Qué comer esta semana">Que comer</a></li>
+                                <li><a href="/calculadora-proteinas.html" aria-label="Abrir mini solución Calculadora de proteínas">Calculadora de proteínas</a></li>
+                                <li><a href="/valores-economicos.html" aria-label="Abrir mini solución Valores económicos y boleta de honorarios">Boleta de Honorarios</a></li>
                             </ul>
                         </li>
                     </ul>
-                    <em class="mobile-nav-toggle d-xl-none bi bi-list"></em>
+                    <button type="button" class="mobile-nav-toggle d-xl-none bi bi-list"
+                            aria-label="Abrir menú de navegación"
+                            aria-controls="navmenu-links" aria-expanded="false"></button>
                 </nav>
-                <a class="btn-getstarted" href="/#contacto">Contacto</a>
+                <a class="btn-getstarted" aria-label="Ir a la sección Contacto" href="/#contacto">Contacto</a>
             </div>
         </header>
         <!-- fin navbar hecha con bootstrap -->
-        <main id="contenido-principal" class="main" tabindex="-1" role="main">
-            <div class="container my-5 ">
-                <div class="row justify-content-center mb-5">
-                    <div class="col-5 card text-white card-color border rounded m-5 p-0" >
-                        <img src="assets/img/pexels-pnw-production-8251167.jpg" class="card-img-top" alt="Thanks" loading="lazy">
+        <main id="main" class="main" tabindex="-1" role="main">
+            <section class="section mt-5" aria-labelledby="contact-confirmation-title">
+                <div class="container pt-4">
+                    <div class="row justify-content-center mb-4">
+                        <div class="col-12 col-sm-8 col-lg-5">
+                            <img src="assets/img/pexels-pnw-production-8251167.jpg" class="img-fluid rounded" alt="" loading="lazy">
+                        </div>
                     </div>
+                    <h1 id="contact-confirmation-title" class="h2 text-center">¡Gracias por contactarte!</h1>
                 </div>
-                <div class="text-center">
-                    <button id="cierre" class="btn btn-secondary">Gracias por Contactarte!</button>
-                </div>
-                
-            </div>
+            </section>
         </main>
         <!-- inicio Footer -->
         <footer id="footer" class="footer position-relative dark-background">
             <div class="container">
                 <div class="copyright text-center ">
-                    <p>Con <i class="bi bi-suit-heart"></i><span></span>&nbsp; por <a href="https://mariajosevillasante.cl/">MJVT</a></p>
+                    <p>Con <em class="bi bi-suit-heart" aria-hidden="true"></em><span></span>&nbsp; por <a href="/" aria-label="Ir a inicio">MJVT</a></p>
+                </div>
+                <div class="privacy-links">
+                    <a href="/privacidad.html">Política de privacidad</a>
+                    <button type="button" data-privacy-settings hidden>Preferencias de privacidad</button>
+                    <noscript>Las analíticas están desactivadas sin JavaScript.</noscript>
                 </div>
                 <div class="social-links d-flex justify-content-center">
                     <a href="https://github.com/MariaJoseVillasante" 
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Visitar perfil de GitHub de María José Villasante, se abre en una nueva pestaña">
+                        aria-label="Visitar perfil de GitHub de María José Villasante">
                         <em class="bi bi-github" aria-hidden="true"></em>
                     </a>
                     <a href="https://www.linkedin.com/in/mariajosevillasantetapies/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Visitar perfil de LinkedIn de María José Villasante, se abre en una nueva pestaña">
+                        aria-label="Visitar perfil de LinkedIn de María José Villasante">
                         <em class="bi bi-linkedin" aria-hidden="true"></em>
                     </a>
                     <a href="https://twitter.com/MJVillasante"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Visitar perfil de X de María José Villasante, se abre en una nueva pestaña">
+                        aria-label="Visitar perfil de X de María José Villasante">
                         <em class="bi bi-twitter-x" aria-hidden="true"></em>
                     </a>
                     <a href="https://vosolutions.cl/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Visitar sitio web de VOSolutions, se abre en una nueva pestaña">
+                        aria-label="Visitar sitio web de VOSolutions">
                         <em class="bi bi-globe" aria-hidden="true"></em>
                     </a>
                 </div>
@@ -145,6 +147,6 @@
         <script src="assets/vendor/swiper/swiper-bundle.min.js" defer></script>
         <script src="assets/vendor/glightbox/js/glightbox.min.js" defer></script>
         <!-- link al archivo js (nuestros script deben ser lo último)-->
-        <script src="assets/js/main.min.js" defer></script>
+        <script src="assets/js/main.js" defer></script>
     </body>
 </html>
